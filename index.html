@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação de História - 2ª Série - Brasil Colônia</title>
+<style>
+:root {
+  --bg:#f3efe6;
+  --paper:#fffdf8;
+  --ink:#2d261b;
+  --primary:#6f3f1d;
+  --primary2:#9c6b35;
+  --accent:#1f5f5b;
+  --soft:#eadfcf;
+  --ok:#1f7a4d;
+  --bad:#a33b2d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #efe4d1 0%, #f8f3ea 45%, #e9dcc6 100%);
+  color: var(--ink);
+}
+.container {
+  width: min(1050px, 94vw);
+  margin: 24px auto;
+}
+.header {
+  background: var(--paper);
+  border: 2px solid var(--soft);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(70,44,20,.12);
+  position: relative;
+  overflow: hidden;
+}
+.header:before {
+  content:"";
+  position:absolute;
+  right:-80px;
+  top:-80px;
+  width:220px;height:220px;
+  background:rgba(156,107,53,.15);
+  border-radius:50%;
+}
+.badge {
+  display:inline-block;
+  background: var(--primary);
+  color:white;
+  padding: 8px 14px;
+  border-radius:999px;
+  font-size: 13px;
+  letter-spacing:.3px;
+  font-weight:700;
+}
+h1 {
+  margin: 14px 0 6px;
+  color: var(--primary);
+  font-size: clamp(26px, 4vw, 42px);
+  line-height:1.05;
+}
+.subtitle {
+  font-size: 16px;
+  color:#5c4b39;
+  margin:0 0 12px;
+}
+.info-grid {
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:10px;
+  margin-top: 16px;
+}
+.info {
+  background:#f6efe4;
+  padding:12px;
+  border-radius:14px;
+  border:1px solid #eadac5;
+}
+.info b { color:var(--primary); display:block; font-size:12px; text-transform:uppercase; }
+.info span { font-size:15px; }
+.panel {
+  background: var(--paper);
+  border-radius: 22px;
+  border: 2px solid var(--soft);
+  margin-top: 18px;
+  padding: 22px;
+  box-shadow: 0 10px 24px rgba(70,44,20,.10);
+}
+.student-box {
+  display:grid;
+  grid-template-columns: 1.2fr .8fr .8fr;
+  gap: 14px;
+}
+label {
+  font-weight:700;
+  color:var(--primary);
+  display:block;
+  margin-bottom:6px;
+}
+input[type="text"], select {
+  width:100%;
+  padding: 13px 14px;
+  border: 2px solid #dbc7aa;
+  border-radius: 14px;
+  font-size: 16px;
+  background:white;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+button {
+  border:0;
+  border-radius: 14px;
+  padding: 13px 18px;
+  cursor:pointer;
+  font-weight:800;
+  font-size:15px;
+  transition:.2s ease;
+}
+button:hover { transform: translateY(-1px); filter: brightness(1.02); }
+.primary { background:var(--primary); color:white; }
+.secondary { background:var(--accent); color:white; }
+.light { background:#e9dcc6; color:var(--primary); }
+.question {
+  border:1px solid #eadac5;
+  border-radius: 18px;
+  background: #fffaf1;
+  margin: 16px 0;
+  padding: 18px;
+}
+.q-top {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:flex-start;
+  margin-bottom:10px;
+}
+.q-title {
+  font-weight:800;
+  font-size:18px;
+  color:var(--primary);
+}
+.level {
+  font-size:12px;
+  padding:5px 9px;
+  border-radius:999px;
+  color:white;
+  background:var(--primary2);
+  white-space:nowrap;
+}
+.options {
+  display:grid;
+  gap:8px;
+  margin-top:10px;
+}
+.option {
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  background:white;
+  border:1px solid #eadac5;
+  border-radius:14px;
+  padding:11px 12px;
+  cursor:pointer;
+}
+.option input { margin-top:3px; transform:scale(1.1); }
+.hidden { display:none !important; }
+.score-card {
+  background:linear-gradient(135deg, #fffaf0, #f0e1cc);
+  border: 2px solid #dbc7aa;
+  border-radius:20px;
+  padding:18px;
+  margin:18px 0;
+}
+.score {
+  font-size:34px;
+  font-weight:900;
+  color:var(--primary);
+}
+.result-item {
+  border-left: 6px solid #c8b18e;
+  background:white;
+  padding:14px;
+  border-radius: 12px;
+  margin:12px 0;
+}
+.result-item.correct { border-left-color:var(--ok); }
+.result-item.wrong { border-left-color:var(--bad); }
+.correct-text { color:var(--ok); font-weight:800; }
+.wrong-text { color:var(--bad); font-weight:800; }
+.report-document {
+  background:white;
+  border: 1px solid #d9c7ad;
+  border-radius: 16px;
+  padding: 24px;
+}
+.report-header {
+  text-align:center;
+  border-bottom: 3px double #6f3f1d;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+.report-header h2 {
+  margin: 0;
+  color: #6f3f1d;
+  font-size: 22px;
+  text-transform: uppercase;
+}
+.report-header p {
+  margin: 4px 0;
+  color:#3f3428;
+}
+.report-identification {
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+  background:#fff7eb;
+  border:1px solid #eadac5;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.report-grade {
+  text-align:center;
+  border:2px solid #6f3f1d;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 14px 0 18px;
+  background:#f7efe3;
+}
+.report-grade strong {
+  font-size: 30px;
+  color:#6f3f1d;
+}
+.answer-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size: 13px;
+}
+.answer-table th {
+  background:#6f3f1d;
+  color:white;
+  padding:8px;
+  text-align:left;
+}
+.answer-table td {
+  border:1px solid #d8c4a5;
+  padding:8px;
+  vertical-align:top;
+}
+.answer-table tr:nth-child(even) td {
+  background:#fff8ef;
+}
+.answer-ok {
+  color:#1f7a4d;
+  font-weight:800;
+}
+.answer-bad {
+  color:#a33b2d;
+  font-weight:800;
+}
+.footer-note {
+  text-align:center;
+  margin:20px 0;
+  color:#6b5b49;
+  font-size:13px;
+}
+@media(max-width:760px) {
+  .info-grid, .student-box { grid-template-columns:1fr; }
+  .container { width:96vw; margin:10px auto; }
+  .panel, .header { padding:16px; border-radius:16px; }
+}
+@media print {
+  body { background:white; }
+  .container { width:100%; margin:0; }
+  .header, .panel { box-shadow:none; border:0; break-inside:avoid; padding:0; }
+  .header, .footer-note, .actions, #quizPanel, #startPanel { display:none !important; }
+  #resultPanel { display:block !important; }
+  .report-document { border:0; padding:0; }
+  .answer-table { font-size:10.5px; }
+  .answer-table th, .answer-table td { padding:5px; }
+  .report-identification { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <section class="header">
+    <span class="badge">2º Trimestre • História • Valor: 1,5 pontos</span>
+    <h1>Avaliação de História<br>Brasil Colônia</h1>
+    <p class="subtitle">Trabalho, sociedade, cultura, patriarcalismo e religiosidade no Brasil Colonial</p>
+    <div class="info-grid">
+      <div class="info"><b>Colégio</b><span>Colégio Estadual do Campo Jorgina Batista de Paula</span></div>
+      <div class="info"><b>Série</b><span>2ª série do Ensino Médio</span></div>
+      <div class="info"><b>Questões</b><span>15 questões sorteadas</span></div>
+      <div class="info"><b>Composição</b><span>5 fáceis, 7 médias e 3 difíceis</span></div>
+    </div>
+  </section>
+
+  <section class="panel" id="startPanel">
+    <h2>Identificação do estudante</h2>
+    <div class="student-box">
+      <div>
+        <label for="studentName">Nome do estudante</label>
+        <select id="studentName">
+          <option value="">Selecione o estudante</option>
+          <option value="ALAN FERNANDO ALVINO BORGES">ALAN FERNANDO ALVINO BORGES</option>
+          <option value="ÁLITA ELIZANDRA FERREIRA DA SILVA">ÁLITA ELIZANDRA FERREIRA DA SILVA</option>
+          <option value="ANNY BEATRIZ SILVÉRIO HIEU">ANNY BEATRIZ SILVÉRIO HIEU</option>
+          <option value="BRYAN DE ARRUDA BARBOSA">BRYAN DE ARRUDA BARBOSA</option>
+          <option value="EMANUELY GOMES BRAZILINO">EMANUELY GOMES BRAZILINO</option>
+          <option value="FRANCISCO DE LIMA MIRANDA">FRANCISCO DE LIMA MIRANDA</option>
+          <option value="GEOVANA FERNANDA DE OLIVEIRA TOLEDO">GEOVANA FERNANDA DE OLIVEIRA TOLEDO</option>
+          <option value="LUANA VITÓRIA BATISTA DA SILVA">LUANA VITÓRIA BATISTA DA SILVA</option>
+          <option value="LUAN CARLOS DA SILVA">LUAN CARLOS DA SILVA</option>
+          <option value="LUIZ GABRIEL FERREIRA PRELIS">LUIZ GABRIEL FERREIRA PRELIS</option>
+          <option value="VITOR FERNANDO GOULARTE FERREIRA">VITOR FERNANDO GOULARTE FERREIRA</option>
+          <option value="MARIA VITORIA DE OLIVEIRA SILVA">MARIA VITORIA DE OLIVEIRA SILVA</option>
+        </select>
+      </div>
+      <div>
+        <label for="studentClass">Turma</label>
+        <input type="text" id="studentClass" placeholder="Ex.: 2ª série">
+      </div>
+      <div>
+        <label for="studentDate">Data</label>
+        <input type="text" id="studentDate" placeholder="__/__/____">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="startQuiz()">Iniciar avaliação</button>
+      <button class="light" onclick="newQuizPreview()">Gerar novo sorteio</button>
+    </div>
+    <p><b>Instrução:</b> leia cada questão com atenção e marque apenas uma alternativa. Ao concluir, o sistema calculará a nota e gerará um relatório com perguntas, respostas do aluno, respostas corretas e pontuação.</p>
+  </section>
+
+  <section class="panel hidden" id="quizPanel">
+    <h2>Questões da avaliação</h2>
+    <p id="quizInfo"></p>
+    <form id="quizForm"></form>
+    <div class="actions">
+      <button type="button" class="primary" onclick="finishQuiz()">Concluir avaliação</button>
+      <button type="button" class="light" onclick="resetCurrentAnswers()">Limpar respostas</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="resultPanel">
+    <h2>Relatório da avaliação</h2>
+    <div id="resultContent"></div>
+    <div class="actions">
+      <button class="secondary" onclick="window.print()">Gerar / salvar PDF</button>
+      <button class="light" onclick="location.reload()">Nova avaliação</button>
+    </div>
+  </section>
+
+  <p class="footer-note">Arquivo HTML gerador de avaliações • Banco interno com 60 questões</p>
+</div>
+
+<script>
+const BANK = {
+  "facil": [
+    {
+      "q": "No início da colonização portuguesa, qual produto foi explorado antes da formação de uma colonização efetiva?",
+      "options": [
+        "Ouro",
+        "Pau-brasil",
+        "Café",
+        "Algodão"
+      ],
+      "a": 1
+    },
+    {
+      "q": "A troca de trabalho indígena por objetos europeus era chamada de:",
+      "options": [
+        "Alforria",
+        "Escambo",
+        "Padroado",
+        "Sincretismo"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Onde os indígenas armazenavam o pau-brasil extraído?",
+      "options": [
+        "Feitorias",
+        "Casas-grandes",
+        "Senzalas",
+        "Câmaras Municipais"
+      ],
+      "a": 0
+    },
+    {
+      "q": "O trabalho indígena foi usado inicialmente principalmente na exploração de qual recurso?",
+      "options": [
+        "Pau-brasil",
+        "Cana-de-açúcar",
+        "Diamantes",
+        "Café"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Qual grupo religioso organizou muitos indígenas em missões?",
+      "options": [
+        "Bandeirantes",
+        "Jesuítas",
+        "Homens bons",
+        "Senhores de engenho"
+      ],
+      "a": 1
+    },
+    {
+      "q": "A economia açucareira colonial utilizou principalmente a mão de obra de:",
+      "options": [
+        "Operários assalariados",
+        "Africanos escravizados",
+        "Funcionários públicos",
+        "Imigrantes europeus livres"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Na produção de açúcar, os africanos escravizados trabalhavam no plantio, corte, colheita, transporte e:",
+      "options": [
+        "Moagem da cana",
+        "Construção de navios",
+        "Impressão de livros",
+        "Administração das Câmaras"
+      ],
+      "a": 0
+    },
+    {
+      "q": "A liberdade concedida ou comprada por uma pessoa escravizada era chamada de:",
+      "options": [
+        "Latifúndio",
+        "Alforria",
+        "Feitoria",
+        "Visitação"
+      ],
+      "a": 1
+    },
+    {
+      "q": "A sociedade colonial era, em grande parte, rural, latifundiária e:",
+      "options": [
+        "Industrial",
+        "Escravista",
+        "Democrática",
+        "Igualitária"
+      ],
+      "a": 1
+    },
+    {
+      "q": "O centro simbólico do poder do senhor de engenho era a:",
+      "options": [
+        "Casa-grande",
+        "Escola pública",
+        "Fábrica",
+        "Universidade"
+      ],
+      "a": 0
+    },
+    {
+      "q": "O patriarcalismo colonial concentrava o poder principalmente na figura do:",
+      "options": [
+        "Padre jesuíta",
+        "Senhor de engenho",
+        "Trabalhador livre",
+        "Escravizado de ganho"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Os “homens bons” eram geralmente:",
+      "options": [
+        "Grandes proprietários de terra",
+        "Trabalhadores assalariados",
+        "Escravizados libertos",
+        "Missionários indígenas"
+      ],
+      "a": 0
+    },
+    {
+      "q": "No Brasil Colonial, a Igreja Católica e a Coroa Portuguesa atuavam de forma:",
+      "options": [
+        "Separada",
+        "Integrada",
+        "Independente",
+        "Contrária"
+      ],
+      "a": 1
+    },
+    {
+      "q": "O sistema que ligava Igreja e Coroa Portuguesa era chamado de:",
+      "options": [
+        "Padroado",
+        "Alforria",
+        "Escambo",
+        "Barroco"
+      ],
+      "a": 0
+    },
+    {
+      "q": "As associações de leigos que organizavam festas, procissões e cultos eram chamadas de:",
+      "options": [
+        "Irmandades",
+        "Engenhos",
+        "Sesmarias",
+        "Feitorias"
+      ],
+      "a": 0
+    },
+    {
+      "q": "O sincretismo religioso envolveu a associação de crenças africanas e indígenas com elementos do:",
+      "options": [
+        "Catolicismo",
+        "Protestantismo industrial",
+        "Ateísmo europeu",
+        "Liberalismo político"
+      ],
+      "a": 0
+    },
+    {
+      "q": "O Tribunal do Santo Ofício também era conhecido como:",
+      "options": [
+        "Inquisição",
+        "Padroado",
+        "Irmandade",
+        "Casa-grande"
+      ],
+      "a": 0
+    },
+    {
+      "q": "O Barroco Mineiro destacou-se especialmente em qual região?",
+      "options": [
+        "Minas Gerais",
+        "Pará",
+        "Rio Grande do Sul",
+        "Maranhão"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Aleijadinho ficou conhecido por suas esculturas e decoração de:",
+      "options": [
+        "Igrejas",
+        "Portos",
+        "Fábricas",
+        "Quartéis"
+      ],
+      "a": 0
+    },
+    {
+      "q": "O texto estudado trata principalmente de qual período da História do Brasil?",
+      "options": [
+        "Brasil Colônia",
+        "Brasil República",
+        "Segundo Reinado",
+        "Era Vargas"
+      ],
+      "a": 0
+    }
+  ],
+  "media": [
+    {
+      "q": "Por que o escambo entre portugueses e indígenas pode ser considerado uma relação desigual?",
+      "options": [
+        "Porque os indígenas recebiam salários baixos",
+        "Porque os europeus lucravam mais com os produtos extraídos do que os indígenas com os objetos recebidos",
+        "Porque os portugueses não usavam objetos europeus",
+        "Porque os indígenas controlavam as feitorias"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Qual fator contribuiu para a substituição gradual da mão de obra indígena pela africana escravizada?",
+      "options": [
+        "A industrialização do Brasil",
+        "A resistência indígena, as epidemias e pressões da Igreja",
+        "A chegada de universidades na colônia",
+        "A abolição imediata da escravidão"
+      ],
+      "a": 1
+    },
+    {
+      "q": "As missões jesuíticas protegiam indígenas da violência direta, mas também:",
+      "options": [
+        "Garantiam plena autonomia cultural",
+        "Impunham elementos da cultura europeia e da religião católica",
+        "Transformavam indígenas em senhores de engenho",
+        "Proibiam toda forma de trabalho"
+      ],
+      "a": 1
+    },
+    {
+      "q": "A expressão “coisificação” aplicada aos africanos escravizados indica que os colonizadores os tratavam como:",
+      "options": [
+        "Cidadãos livres",
+        "Mercadorias",
+        "Autoridades políticas",
+        "Membros da elite"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Por que é incorreto afirmar que africanos escravizados foram apenas força braçal?",
+      "options": [
+        "Porque não participaram da economia colonial",
+        "Porque também trouxeram conhecimentos técnicos, culturais e intelectuais",
+        "Porque eram todos livres",
+        "Porque atuavam apenas nas Câmaras Municipais"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Na produção açucareira, o mestre de açúcar tinha função importante porque:",
+      "options": [
+        "Determinava o ponto do açúcar e supervisionava a produção",
+        "Escolhia os reis de Portugal",
+        "Organizava apenas festas religiosas",
+        "Controlava a Inquisição"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Na mineração, africanos da Costa da Mina eram valorizados porque possuíam:",
+      "options": [
+        "Conhecimentos em mineração e metalurgia",
+        "Experiência com máquinas a vapor",
+        "Formação universitária europeia",
+        "Direito de voto"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Os escravizados de ganho eram aqueles que:",
+      "options": [
+        "Recebiam liberdade automática",
+        "Realizavam atividades urbanas e entregavam parte dos ganhos ao senhor",
+        "Trabalhavam apenas nas minas",
+        "Eram membros das irmandades"
+      ],
+      "a": 1
+    },
+    {
+      "q": "A presença de trabalhadores livres e libertos mostra que o trabalho colonial era:",
+      "options": [
+        "Uniforme e totalmente assalariado",
+        "Diversificado, embora marcado pela desigualdade",
+        "Baseado apenas no trabalho indígena",
+        "Livre de exploração"
+      ],
+      "a": 1
+    },
+    {
+      "q": "A alforria poderia ser conquistada por diferentes meios, como:",
+      "options": [
+        "Compra própria, ajuda de terceiros ou decisão do senhor",
+        "Eleição popular",
+        "Formação militar obrigatória",
+        "Nomeação pela Câmara Municipal"
+      ],
+      "a": 0
+    },
+    {
+      "q": "O patriarcalismo colonial relacionava-se ao poder econômico porque o senhor de engenho controlava:",
+      "options": [
+        "Terras, produção e pessoas escravizadas",
+        "A imprensa nacional",
+        "As fábricas urbanas",
+        "As eleições republicanas"
+      ],
+      "a": 0
+    },
+    {
+      "q": "A submissão feminina no patriarcalismo deve ser relativizada porque:",
+      "options": [
+        "Todas as mulheres tinham os mesmos direitos",
+        "Mulheres pobres, negras, indígenas e libertas tinham experiências diferentes e maior presença no trabalho público",
+        "As mulheres governavam as Câmaras Municipais",
+        "Não existia desigualdade de gênero"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Os “homens bons” influenciavam a administração colonial por meio do controle das:",
+      "options": [
+        "Câmaras Municipais",
+        "Fábricas têxteis",
+        "Escolas técnicas",
+        "Sindicatos"
+      ],
+      "a": 0
+    },
+    {
+      "q": "No sistema de Padroado, o rei de Portugal podia:",
+      "options": [
+        "Administrar aspectos da Igreja na colônia, nomear bispos e pagar o clero",
+        "Abolir a escravidão no século XVI",
+        "Proibir todo culto católico",
+        "Eleger representantes indígenas"
+      ],
+      "a": 0
+    },
+    {
+      "q": "A frase “ser bom súdito era ser bom católico” indica que no Brasil Colonial:",
+      "options": [
+        "Religião e política estavam fortemente ligadas",
+        "Havia completa liberdade religiosa",
+        "A Igreja não influenciava a sociedade",
+        "O Estado era laico"
+      ],
+      "a": 0
+    },
+    {
+      "q": "As irmandades fortaleceram a religiosidade colonial porque:",
+      "options": [
+        "Organizavam práticas devocionais, festas, procissões e cultos",
+        "Eram fábricas de açúcar",
+        "Controlavam apenas a mineração",
+        "Substituíram todos os padres"
+      ],
+      "a": 0
+    },
+    {
+      "q": "O sincretismo religioso pode ser entendido como resistência porque:",
+      "options": [
+        "Permitiu preservar crenças reprimidas sob aparência católica",
+        "Eliminou todas as religiões africanas",
+        "Impediu qualquer mistura cultural",
+        "Foi imposto pelos senhores sem participação dos escravizados"
+      ],
+      "a": 0
+    },
+    {
+      "q": "A Inquisição atuava na colônia principalmente por meio de:",
+      "options": [
+        "Visitações e denúncias",
+        "Eleições diretas",
+        "Júris populares abertos",
+        "Sindicatos urbanos"
+      ],
+      "a": 0
+    },
+    {
+      "q": "O Barroco Mineiro expressou a força da religiosidade colonial por meio de:",
+      "options": [
+        "Arte, literatura, arquitetura e decoração de igrejas",
+        "Indústrias de ferro e aço",
+        "Jornais republicanos",
+        "Teatros operários"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Mestre Ataíde destacou-se principalmente por:",
+      "options": [
+        "Pinturas em tetos de igrejas",
+        "Comando de engenhos",
+        "Criação do sistema de Padroado",
+        "Fundação das feitorias"
+      ],
+      "a": 0
+    }
+  ],
+  "dificil": [
+    {
+      "q": "Ao analisar trabalho indígena e africano escravizado, é correto afirmar que ambos:",
+      "options": [
+        "Foram livres e assalariados desde o início",
+        "Foram fundamentais para a economia colonial, mas enfrentaram formas distintas de exploração e resistência",
+        "Não participaram da formação econômica colonial",
+        "Tinham os mesmos direitos políticos dos colonizadores"
+      ],
+      "a": 1
+    },
+    {
+      "q": "A exploração do trabalho indígena no início da colonização revela que:",
+      "options": [
+        "A colonização portuguesa começou sem relações de desigualdade",
+        "A montagem da economia colonial dependeu da apropriação do trabalho e dos saberes dos povos originários",
+        "Os indígenas controlavam o comércio atlântico",
+        "Os jesuítas aboliram imediatamente toda exploração"
+      ],
+      "a": 1
+    },
+    {
+      "q": "O fato de africanos da Costa da Mina serem valorizados na mineração demonstra que:",
+      "options": [
+        "A escravidão colonial dependia apenas da força física",
+        "Os colonizadores reconheciam e exploravam conhecimentos técnicos africanos",
+        "A mineração era uma atividade totalmente livre",
+        "Não havia tecnologia africana no Brasil"
+      ],
+      "a": 1
+    },
+    {
+      "q": "A sociedade patriarcal colonial pode ser definida como uma estrutura em que:",
+      "options": [
+        "O poder se distribuía igualmente entre todos",
+        "A autoridade masculina do senhor articulava família, economia, política e religião",
+        "As mulheres controlavam a produção açucareira",
+        "Os trabalhadores escravizados governavam as Câmaras"
+      ],
+      "a": 1
+    },
+    {
+      "q": "A relação entre patriarcalismo e escravismo mostra que o poder colonial era exercido:",
+      "options": [
+        "Somente no espaço religioso",
+        "Sobre terras, família, agregados e pessoas escravizadas",
+        "Apenas por trabalhadores livres",
+        "Sem violência social"
+      ],
+      "a": 1
+    },
+    {
+      "q": "Quando o texto afirma que a experiência das mulheres não era uniforme, ele indica que:",
+      "options": [
+        "Todas viviam da mesma maneira",
+        "Gênero, condição social, cor e condição jurídica influenciavam a experiência feminina",
+        "As mulheres da elite trabalhavam mais nas ruas que as libertas",
+        "Não havia diferenças sociais entre mulheres"
+      ],
+      "a": 1
+    },
+    {
+      "q": "O Padroado reforçava a colonização portuguesa porque:",
+      "options": [
+        "Separava completamente Igreja e Estado",
+        "Unia interesses religiosos e políticos, legitimando o domínio português",
+        "Impediva a ação do rei na Igreja",
+        "Garantia pluralidade religiosa plena"
+      ],
+      "a": 1
+    },
+    {
+      "q": "O sincretismo religioso evidencia que africanos e indígenas:",
+      "options": [
+        "Aceitaram passivamente a imposição religiosa",
+        "Criaram estratégias para manter tradições culturais diante da repressão",
+        "Abandonaram completamente suas crenças",
+        "Controlavam o Tribunal do Santo Ofício"
+      ],
+      "a": 1
+    },
+    {
+      "q": "A atuação da Inquisição no Brasil Colonial demonstra que:",
+      "options": [
+        "Havia ampla tolerância religiosa",
+        "A religiosidade oficial também funcionava como instrumento de controle social",
+        "As religiões africanas eram oficialmente protegidas",
+        "Não existia repressão cultural"
+      ],
+      "a": 1
+    },
+    {
+      "q": "O Barroco Mineiro pode ser compreendido como expressão cultural colonial porque:",
+      "options": [
+        "Reuniu religiosidade, arte e adaptações locais às condições brasileiras",
+        "Foi criado por sindicatos operários",
+        "Representou a separação entre Igreja e sociedade",
+        "Eliminou a influência católica"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Ao relacionar trabalho colonial e sociedade patriarcal, percebe-se que:",
+      "options": [
+        "A economia e a organização familiar estavam desconectadas",
+        "O poder do senhor de engenho articulava produção, família, hierarquia social e controle sobre pessoas",
+        "O engenho era um espaço democrático",
+        "A casa-grande não tinha significado político"
+      ],
+      "a": 1
+    },
+    {
+      "q": "A permanência de desigualdades de gênero no presente pode ser relacionada ao patriarcalismo colonial porque:",
+      "options": [
+        "As estruturas históricas de subordinação feminina deixaram marcas sociais duradouras",
+        "As mulheres sempre receberam os mesmos salários",
+        "O patriarcalismo só existiu na Europa",
+        "A colonização eliminou hierarquias"
+      ],
+      "a": 0
+    },
+    {
+      "q": "A diversidade das relações de trabalho no Brasil Colonial indica que:",
+      "options": [
+        "Só havia escravidão rural",
+        "Escravizados, livres e libertos atuavam em diferentes espaços, mas dentro de uma sociedade desigual",
+        "Não existiam cidades coloniais",
+        "Todos os trabalhadores eram proprietários"
+      ],
+      "a": 1
+    },
+    {
+      "q": "A noção de resistência, no contexto da aula, inclui:",
+      "options": [
+        "Apenas guerras armadas",
+        "Fugas, preservação cultural, sincretismo e luta por liberdade",
+        "Obediência total às ordens coloniais",
+        "Apenas documentos oficiais portugueses"
+      ],
+      "a": 1
+    },
+    {
+      "q": "O papel das irmandades revela que a religiosidade colonial:",
+      "options": [
+        "Era vivida somente por padres",
+        "Também era organizada por leigos e expressa em práticas populares",
+        "Não tinha festas ou procissões",
+        "Era proibida nas cidades"
+      ],
+      "a": 1
+    },
+    {
+      "q": "O estudo do trabalho análogo à escravidão no presente ajuda a compreender que:",
+      "options": [
+        "A escravidão não deixou marcas históricas",
+        "Certas formas de exploração do trabalho possuem permanências e precisam ser combatidas",
+        "Não há relação entre passado e presente",
+        "O trabalho colonial era justo"
+      ],
+      "a": 1
+    },
+    {
+      "q": "A crítica à ideia de que escravizados eram “coisas” é importante porque:",
+      "options": [
+        "Reconhece sua humanidade, agência histórica, cultura e resistência",
+        "Confirma a visão dos colonizadores",
+        "Apaga suas contribuições culturais",
+        "Nega a existência da escravidão"
+      ],
+      "a": 0
+    },
+    {
+      "q": "A exploração do trabalho no Brasil Colonial pode ser entendida como base da formação social porque:",
+      "options": [
+        "Organizou economia, hierarquias, poder político e relações culturais",
+        "Foi irrelevante para a colônia",
+        "Ocorreu apenas no século XIX",
+        "Impediu a formação de elites"
+      ],
+      "a": 0
+    },
+    {
+      "q": "A associação entre santos católicos e entidades africanas ou indígenas no sincretismo mostra:",
+      "options": [
+        "A capacidade de adaptação cultural frente à repressão",
+        "A ausência de repressão religiosa",
+        "O desaparecimento imediato das tradições africanas",
+        "A aceitação total da cultura europeia"
+      ],
+      "a": 0
+    },
+    {
+      "q": "O conjunto das aulas permite concluir que o Brasil Colonial foi:",
+      "options": [
+        "Uma sociedade homogênea e igualitária",
+        "Uma sociedade marcada por exploração, hierarquias, religiosidade, resistência e criação cultural",
+        "Um espaço sem conflitos sociais",
+        "Um período sem participação indígena e africana"
+      ],
+      "a": 1
+    }
+  ]
+};
+let selectedQuestions = [];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pick(level, count) {
+  return shuffle(BANK[level]).slice(0, count).map(item => ({...item, level}));
+}
+
+function levelLabel(level) {
+  return level === "facil" ? "Fácil" : level === "media" ? "Média" : "Difícil";
+}
+
+function generateQuiz() {
+  selectedQuestions = shuffle([
+    ...pick("facil", 5),
+    ...pick("media", 7),
+    ...pick("dificil", 3)
+  ]);
+}
+
+function newQuizPreview() {
+  generateQuiz();
+  alert("Novo sorteio gerado. Clique em 'Iniciar avaliação' para responder.");
+}
+
+function startQuiz() {
+  const name = document.getElementById("studentName").value.trim();
+  if (!name) {
+    alert("Selecione o nome do estudante antes de iniciar.");
+    return;
+  }
+  generateQuiz();
+  renderQuiz();
+  document.getElementById("startPanel").classList.add("hidden");
+  document.getElementById("quizPanel").classList.remove("hidden");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function renderQuiz() {
+  const form = document.getElementById("quizForm");
+  form.innerHTML = "";
+  document.getElementById("quizInfo").innerHTML = "Cada questão vale <b>0,1 ponto</b>. Nota máxima: <b>1,5 pontos</b>.";
+  selectedQuestions.forEach((q, idx) => {
+    const block = document.createElement("div");
+    block.className = "question";
+    const letters = ["A", "B", "C", "D"];
+    block.innerHTML = `
+      <div class="q-top">
+        <div class="q-title">Questão ${idx + 1}. ${q.q}</div>
+        <span class="level">${levelLabel(q.level)}</span>
+      </div>
+      <div class="options">
+        ${q.options.map((opt, oi) => `
+          <label class="option">
+            <input type="radio" name="q${idx}" value="${oi}">
+            <span><b>${letters[oi]})</b> ${opt}</span>
+          </label>
+        `).join("")}
+      </div>
+    `;
+    form.appendChild(block);
+  });
+}
+
+function resetCurrentAnswers() {
+  document.querySelectorAll("input[type='radio']").forEach(r => r.checked = false);
+}
+
+function finishQuiz() {
+  const unanswered = [];
+  selectedQuestions.forEach((q, idx) => {
+    const checked = document.querySelector(`input[name="q${idx}"]:checked`);
+    if (!checked) unanswered.push(idx + 1);
+  });
+  if (unanswered.length) {
+    const proceed = confirm("Há questões sem resposta: " + unanswered.join(", ") + ". Deseja concluir mesmo assim?");
+    if (!proceed) return;
+  }
+
+  let correct = 0;
+  const letters = ["A", "B", "C", "D"];
+  const resultRows = selectedQuestions.map((q, idx) => {
+    const checked = document.querySelector(`input[name="q${idx}"]:checked`);
+    const studentIndex = checked ? Number(checked.value) : null;
+    const isCorrect = studentIndex === q.a;
+    if (isCorrect) correct++;
+    return { q, idx, studentIndex, isCorrect };
+  });
+
+  const score = (correct * 0.1).toFixed(1).replace(".", ",");
+  const percent = Math.round((correct / selectedQuestions.length) * 100);
+  const name = document.getElementById("studentName").value.trim();
+  const turma = document.getElementById("studentClass").value.trim() || "________________";
+  const date = document.getElementById("studentDate").value.trim() || new Date().toLocaleDateString("pt-BR");
+
+  const result = document.getElementById("resultContent");
+  const todayHour = new Date().toLocaleString("pt-BR");
+  result.innerHTML = `
+    <div class="report-document">
+      <div class="report-header">
+        <h2>Colégio Estadual do Campo Jorgina Batista de Paula</h2>
+        <p><b>Relatório de Avaliação</b></p>
+        <p>História • 2º trimestre • 2ª série do Ensino Médio • Valor: 1,5 pontos</p>
+      </div>
+
+      <div class="report-identification">
+        <div><b>Estudante:</b><br>${escapeHtml(name)}</div>
+        <div><b>Turma:</b><br>${escapeHtml(turma)}</div>
+        <div><b>Data informada:</b><br>${escapeHtml(date)}</div>
+        <div><b>Relatório gerado em:</b><br>${escapeHtml(todayHour)}</div>
+      </div>
+
+      <div class="report-grade">
+        <div>Nota obtida</div>
+        <strong>${score} / 1,5</strong>
+        <div>Acertos: ${correct} de ${selectedQuestions.length} questões (${percent}%)</div>
+      </div>
+
+      <table class="answer-table">
+        <thead>
+          <tr>
+            <th style="width:5%">Nº</th>
+            <th style="width:10%">Nível</th>
+            <th style="width:35%">Pergunta</th>
+            <th style="width:22%">Resposta do aluno</th>
+            <th style="width:22%">Resposta correta</th>
+            <th style="width:6%">Resultado</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${resultRows.map(row => {
+            const q = row.q;
+            const studentAnswer = row.studentIndex === null ? "Sem resposta" : letters[row.studentIndex] + ") " + q.options[row.studentIndex];
+            const correctAnswer = letters[q.a] + ") " + q.options[q.a];
+            return `
+              <tr>
+                <td>${row.idx + 1}</td>
+                <td>${levelLabel(q.level)}</td>
+                <td>${q.q}</td>
+                <td class="${row.isCorrect ? "answer-ok" : "answer-bad"}">${studentAnswer}</td>
+                <td class="answer-ok">${correctAnswer}</td>
+                <td>${row.isCorrect ? "Certa" : "Errada"}</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+  document.getElementById("quizPanel").classList.add("hidden");
+  document.getElementById("resultPanel").classList.remove("hidden");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+  }[s]));
+}
+</script>
+</body>
+</html>
